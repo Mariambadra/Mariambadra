@@ -14,24 +14,24 @@
 
 ---
 
-I work at the intersection of epigenomics and machine learning — building models that make sense of histone modifications, gene regulation, and genomic variation. My background spans wet-lab biotechnology and computational research, which means I think about biology when I write code and think about code when I design experiments.
+I work at the intersection of epigenomics and machine learning, building models that investigate and interpret histone modifications, gene regulation, and genomic variation. My background spans wet-lab biotechnology and computational research, which means I think about biology when I write code and think about code when I design experiments.
 
-My MSc thesis focused on H3K27me3 in breast cancer. Since then I've moved into deep learning for regulatory genomics, with a specific interest in how chromatin state predicts gene expression. I'm currently building toward a PhD in AI/bioinformatics.
+My MSc thesis focused on H3K27me3 in breast cancer. Since then, I've moved into deep learning for regulatory genomics, with a specific interest in how chromatin state predicts gene expression. I'm currently building toward a PhD in AI/bioinformatics.
 
 ---
 
 ## Featured projects
 
-### 🧬 deepchrome
-**CNN + BiLSTM + Attention for gene expression prediction from histone marks**
+### 🧬 DeepChrome — CNN-Based Gene Expression Prediction from Histone Marks
+This is a PyTorch replication of Singh et al. (2016). It uses a CNN trained on five histone marks (H3K4me1/3, H3K36me3, H3K9me3, H3K27me3). The training data comes from cell line E047, which consists of primary T CD8+ naive cells from REMC. 
+The model predicts binary gene expression based on RPKM median splits across 19,300 genes. I replicated the original Lua/Torch7 architecture. Then, I added early stopping and ran 30 Optuna trials. 
+The AUROC improved from 0.906 with the paper's hyperparameters to 0.920. This shows that the original hyperparameters were already close to optimal. The biggest improvement came from early stopping.
+> `Python`, `PyTorch`, `CNN`, `Optuna`, `Scikit-learn` 
 
-Predicts gene expression levels using histone modification signals (H3K4me3, H3K27me3, H3K36me3, and others) from ENCODE data. The architecture combines a convolutional layer for local feature extraction, a bidirectional LSTM for sequence context, and an attention mechanism to weight the most informative genomic regions.
-
-- **AUROC: 0.92** on the E047 cell line
-- Trained on 56 cell types from the DeepChrome benchmark dataset
-- Outperforms baseline CNN and LSTM-only approaches
-
-> `Python` · `PyTorch` · `BiLSTM` · `Attention` · `Epigenomics` · `ENCODE`
+### 🧬 AttentiveChrome — Hierarchical LSTM + Attention for Chromatin Interpretation
+I built the AttentiveChrome architecture from scratch in PyTorch, based on Singh et al. (2017). Five BinEncoder BiLSTMs process each histone mark's bin sequence independently. A bin-level attention (α) reduces each mark to a single vector. Then, a mark-level attention (β) weights all five marks before the final classifier. 
+The AUROC is 0.920 on E047, matching DeepChrome with Optuna tuning, but with added interpretability. The β weights indicate that H3K4me3 has a value of 0.345, while H3K27me3 is second with 0.221. This is consistent with bivalent chromatin at genes ready for activation in naive CD8+ T cells. The bin-level α for H3K36me3 peaked away from the TSS, reflecting its known gene-body biology. The model learned this spatial pattern without explicit positional guidance. 
+> `Python`, `PyTorch`, `BiLSTM`, `Attention Mechanism`, `Attention Visualization`
 
 ---
 
@@ -89,18 +89,6 @@ Multiple sequence alignment and conservation scoring across key SARS-CoV-2 genes
 | AI Engineer | Coursera |
 
 **Publication:** Badr M. et al. (2016). Procaine-induced epigenetic changes in HCT116 colon cancer cells. *BioMed Research International.*
-
----
-
-## GitHub stats
-
-<div align="center">
-
-![Mariam's GitHub Stats](https://github-readme-stats.vercel.app/api?username=Mariambadra&show_icons=true&hide_border=true&count_private=true&theme=default)
-
-![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=Mariambadra&layout=compact&hide_border=true&theme=default)
-
-</div>
 
 ---
 
